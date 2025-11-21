@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow - Real-Time Weather Worldwide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="cloud cloud1">☁️</div>
+        <div class="cloud cloud2">☁️</div>
+        <div class="cloud cloud3">☁️</div>
+        <div class="star star1">⭐</div>
+        <div class="star star2">✨</div>
+        <div class="star star3">💫</div>
+    </div>
+
+    <div class="container">
+        <!-- Branding Header -->
+        <div class="brand-header">
+            <div class="logo">🌤️</div>
+            <div class="brand-text">
+                <h1>WeatherNow</h1>
+                <p class="tagline">Real-Time Weather Worldwide</p>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Enter any city name..." 
+                    autocomplete="off"
+                />
+                <button class="search-btn" onclick="getWeather()">
+                    <span class="btn-text">Search</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+
+           
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error" id="error">
+            <span class="error-icon">⚠️</span>
+            <span id="errorMessage"></span>
+        </div>
+
+        <!-- Weather Information Card -->
+        <div class="weather-card" id="weatherInfo">
+            <!-- Location Header -->
+            <div class="location-header">
+                <div class="location-info">
+                    <h2 class="city-name" id="cityName"></h2>
+                    <p class="country" id="country"></p>
+                </div>
+                <div class="date-time">
+                    <p class="date" id="date"></p>
+                    <p class="time" id="time"></p>
+                </div>
+            </div>
+
+            <!-- Main Weather Display -->
+            <div class="weather-main">
+                <div class="weather-visual">
+                    <div class="weather-icon-large" id="weatherIcon"></div>
+                    <div class="weather-animation" id="weatherAnimation"></div>
+                </div>
+                <div class="temperature-display">
+                    <div class="temp-main" id="temperature"></div>
+                    <div class="temp-unit">°C</div>
+                </div>
+            </div>
+
+            <!-- Weather Description -->
+            <div class="description-section">
+                <h3 class="description" id="description"></h3>
+                <p class="feels-like-text">Feels like <span id="feelsLikeMain"></span>°C</p>
+            </div>
+
+            <!-- Weather Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💧</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Humidity</p>
+                        <p class="stat-value" id="humidity"></p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💨</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Wind Speed</p>
+                        <p class="stat-value" id="windSpeed"></p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🌡️</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Pressure</p>
+                        <p class="stat-value" id="pressure"></p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">👁️</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Visibility</p>
+                        <p class="stat-value" id="visibility"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="additional-info">
+                <div class="info-item">
+                    <span class="info-icon">🌅</span>
+                    <span class="info-text">Sunrise: <strong id="sunrise"></strong></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🌇</span>
+                    <span class="info-text">Sunset: <strong id="sunset"></strong></span>
+                </div>
+            </div>
+
+            <!-- Min/Max Temperature Bar -->
+            <div class="temp-range">
+                <div class="temp-range-label">Today's Temperature Range</div>
+                <div class="temp-range-bar">
+                    <div class="temp-min">
+                        <span class="temp-icon">❄️</span>
+                        <span id="tempMin"></span>°C
+                    </div>
+                    <div class="temp-bar-fill"></div>
+                    <div class="temp-max">
+                        <span class="temp-icon">🔥</span>
+                        <span id="tempMax"></span>°C
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Powered by OpenWeatherMap API</p>
+            <p class="footer-note">🌍 Explore weather in 200,000+ cities worldwide</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
